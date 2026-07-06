@@ -1,0 +1,604 @@
+.about-container-full {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Alinha o card de education com o início dos parágrafos (apenas em telas grandes) */
+@media (min-width: 1024px) {
+  .education-card-wrapper {
+    padding-top: 3.5rem;
+  }
+}
+
+/* Letter Reveal Animation - Efeito de transmissão elegante */
+.letter-reveal {
+  display: flex;
+  gap: 0;
+  letter-spacing: 0.15em;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterReveal 0.8s ease forwards;
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+.letter.exiting {
+  opacity: 1;
+  animation: letterExit 0.6s ease forwards;
+}
+
+/* Animação de aparecer com fade + subtle slide */
+@keyframes letterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Animação de saída (inverso do reveal) */
+@keyframes letterExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+    filter: blur(4px);
+  }
+}
+
+/* ===== STARS PARALLAX SCROLL ===== */
+
+/* Container das estrelas (fixo na tela) */
+#star-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle var(--duration, 3s) infinite ease-in-out;
+  will-change: transform, opacity;
+}
+.glass-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.glass-card:nth-child(1).visible {
+  transition-delay: 0ms;
+}
+
+.glass-card:nth-child(2).visible {
+  transition-delay: 100ms;
+}
+
+.glass-card:nth-child(3).visible {
+  transition-delay: 200ms;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.glass-card {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 3rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  transition: none;
+}
+
+.glass-card:hover {
+  /* Sem efeito de hover */
+}
+
+/* ===== HIGHLIGHT KEYWORDS ANIMATION ===== */
+
+.highlight {
+  /* Base color: purple accent */
+  color: var(--acento-brilhante);
+
+  /* Font weight: semi-bold */
+  font-weight: 600;
+
+  /* Subtle text glow */
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+
+  /* Smooth transition */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Cursor pointer */
+  cursor: default;
+}
+
+/* Hover effect on highlighted words */
+.highlight:hover {
+  color: var(--roxo-claro);
+  text-shadow:
+    0 0 30px rgba(167, 139, 250, 0.6),
+    0 0 10px rgba(167, 139, 250, 0.4);
+  transform: scale(1.05);
+  display: inline-block;
+}
+
+.about-title {
+  font-size: 3rem;           /* 48px */
+  font-weight: 800;          /* Extra bold */
+  letter-spacing: -0.025em;  /* Tight tracking */
+  line-height: 1;            /* Tight line height */
+  color: var(--branco-puro);
+  margin-bottom: 3.5rem;     /* Mais espaço entre título e texto */
+
+  /* Lowercase */
+  text-transform: lowercase;
+
+  /* Text shadow para legibilidade no fundo */
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Destaque roxo HEVENS - preserva maiúsculas */
+.highlight-hevens {
+  text-transform: none !important;
+  color: var(--acento-destaque);
+  font-weight: 900;
+}
+
+/* Linha decorativa após o título */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #7f5af0, #a78bfa);
+  margin-bottom: 2rem;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(127, 90, 240, 0.5);
+}
+
+/* Highlight em palavras-chave importantes */
+.highlight-keyword {
+  color: #a78bfa;
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+.about-text {
+  /* Paragraph text */
+  font-size: 1.0625rem;      /* 17px - um pouco maior para melhor leitura */
+  line-height: 1.8;          /* Mais espaço entre linhas */
+  letter-spacing: 0.01em;    /* Leve espaçamento */
+  color: var(--texto-secundario);
+  margin-bottom: 1.5rem;
+  max-width: 65ch;           /* Limita largura para leitura confortável */
+  text-transform: lowercase;
+
+  /* Text shadow para legibilidade no fundo */
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ✅ MELHORIA 3: Foto com estilo ultra minimalista e moderno */
+.glass-card img {
+  /* Sem borda - clean e moderno */
+  border: none;
+
+  /* Sombra suave e elegante */
+  box-shadow:
+    0 4px 20px rgba(127, 90, 240, 0.25),
+    0 8px 40px rgba(127, 90, 240, 0.15);
+
+  /* Transição suave para hover */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Display block */
+  display: block;
+}
+
+.glass-card img:hover {
+  /* Leve zoom e intensifica sombra - micro-interação sutil */
+  transform: scale(1.02);
+  box-shadow:
+    0 8px 30px rgba(127, 90, 240, 0.35),
+    0 12px 50px rgba(127, 90, 240, 0.25);
+}
+
+/* ===== 🎬 TASK 3.8: SCROLL ANIMATION (Intersection Observer) ===== */
+
+/* Estado inicial: card invisível e deslocado para baixo */
+.glass-card {
+  opacity: 0;              /* Invisível no início */
+  transform: translateY(50px);  /* 50px abaixo da posição final */
+  transition:
+    opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),  /* Fade in suave */
+    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); /* Slide up suave */
+}
+
+/* Estado final: card visível quando entra na tela + flutuação contínua */
+.glass-card.visible {
+  opacity: 1;              /* 100% visível */
+  transform: translateY(0); /* Na posição normal */
+  animation: float 6s ease-in-out infinite;  /* Flutuação suave e lenta */
+}
+
+/* No hover, mantém a flutuação normalmente */
+.glass-card.visible:hover {
+  /* A animação de float já está ativa, apenas continua */
+}
+
+/* Animação de flutuação (zero gravidade) - suave e natural */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-4px);  /* Sobe gradualmente */
+  }
+  50% {
+    transform: translateY(-8px);  /* Pico do movimento (mais sutil) */
+  }
+  75% {
+    transform: translateY(-4px);  /* Desce gradualmente */
+  }
+  100% {
+    transform: translateY(0px);   /* Volta à posição original */
+  }
+}
+
+/* Responsive: larger title on bigger screens */
+@media (min-width: 640px) {
+  .about-title {
+    font-size: 3.75rem;  /* 60px on tablets+ */
+  }
+}
+
+/* ===== EDUCATION CARD IMPROVEMENTS ===== */
+
+/* Hover effect no card de education */
+.education-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.education-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 48px rgba(127, 90, 240, 0.4);
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Linha do tempo vertical conectando os logos */
+.education-timeline {
+  position: relative;
+}
+
+.education-timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 50px;
+  bottom: 50px;
+  width: 2px;
+  background: linear-gradient(180deg,
+    rgba(127, 90, 240, 0.5) 0%,
+    rgba(127, 90, 240, 0.2) 100%
+  );
+}
+
+/* ===== SKILL BADGES (SEÇÃO SKILLS) ===== */
+
+/* Container da badge individual */
+.skill-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Wrapper do ícone (badge grande) */
+.skill-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efeito de brilho no fundo (hover) */
+.skill-icon-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(167, 139, 250, 0.2) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Ícone SVG dentro da badge */
+.skill-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  background: transparent !important; /* Remove qualquer background */
+  box-shadow: none !important; /* Remove box-shadow que causa quadrado */
+}
+
+/* Garante que SVGs usem suas cores originais */
+.skill-icon svg,
+.skill-icon img {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Ícones que devem ser brancos (GitHub, AI Coding) */
+.skill-icon-white {
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.3)) !important;
+}
+
+.skill-badge:hover .skill-icon-white {
+  filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(167, 139, 250, 0.6)) !important;
+}
+
+/* Label do nome da tecnologia */
+.skill-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+/* HOVER EFFECTS */
+.skill-badge:hover .skill-icon-wrapper {
+  transform: translateY(-4px) scale(1.05);
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.3);
+  box-shadow:
+    0 8px 24px rgba(167, 139, 250, 0.2),
+    0 0 40px rgba(167, 139, 250, 0.1);
+}
+
+.skill-badge:hover .skill-icon-wrapper::before {
+  opacity: 1;
+}
+
+.skill-badge:hover .skill-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 4px 12px rgba(167, 139, 250, 0.4));
+}
+
+.skill-badge:hover .skill-label {
+  color: var(--acento-brilhante);
+}
+
+/* Responsive: badges menores em mobile */
+@media (max-width: 640px) {
+  .skill-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    padding: 10px;
+  }
+
+  .skill-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===== SOFT SKILLS BADGES ===== */
+
+.soft-skill-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px; /* pill shape */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+
+.soft-skill-badge:hover {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.15);
+}
+
+.soft-skill-icon {
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.3s;
+  flex-shrink: 0;
+}
+
+.soft-skill-badge:hover .soft-skill-icon {
+  color: var(--acento-brilhante);
+}
+
+.soft-skill-label {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  color: var(--branco-puro);
+  text-transform: lowercase;
+  letter-spacing: 0.025em;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.soft-skill-badge:hover .soft-skill-label {
+  color: var(--acento-brilhante);
+}
+
+/* Responsive: soft skills menores em mobile */
+@media (max-width: 640px) {
+  .soft-skill-badge {
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .soft-skill-label {
+    font-size: 0.8125rem; /* 13px */
+  }
+}
+
+/* ===== EXPERIENCE TAGS ===== */
+
+/* Tags primárias (experiência atual) */
+.experience-tag {
+  padding: 0.4rem 0.875rem;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  color: var(--acento-brilhante);
+  background: rgba(167, 139, 250, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.experience-tag:hover {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.25);
+}
+
+/* Tags secundárias (experiências passadas) */
+.experience-tag-secondary {
+  padding: 0.4rem 0.875rem;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  color: var(--roxo-claro);
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.experience-tag-secondary:hover {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+/* Responsive: tags menores em mobile */
+@media (max-width: 640px) {
+  .experience-tag,
+  .experience-tag-secondary {
+    padding: 0.375rem 0.875rem;
+    font-size: 0.75rem; /* 12px */
+  }
+}
+
+/* ===== SCROLLBAR CUSTOMIZADA (ESCONDE BARRA) ===== */
+
+/* Esconde scrollbar mas mantém funcionalidade de scroll */
+.hide-scrollbar {
+  /* Firefox */
+  scrollbar-width: none;
+
+  /* Safari e Chrome */
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth card/modal internal scrolling */
+.project-modal-scroll {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.project-modal-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.project-modal-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.project-modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.project-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.project-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) rgba(255, 255, 255, 0.04);
+}
+

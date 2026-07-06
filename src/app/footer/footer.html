@@ -1,0 +1,27 @@
+<footer class="relative py-16 px-4">
+  <div class="mx-auto max-w-5xl">
+    
+    <!-- Botão Voltar ao Topo -->
+    <div class="flex justify-center mb-12">
+      <button
+        (click)="scrollToTop()"
+        class="group flex items-center gap-2 px-6 py-3 bg-[var(--roxo-medio)] text-white font-semibold rounded-full hover:bg-[var(--roxo-vibrante)] hover:scale-105 transition-all duration-300 shadow-lg shadow-[var(--roxo-medio)]/30 lowercase"
+        aria-label="Voltar ao topo"
+      >
+        <lucide-icon [img]="ArrowUp" [size]="16" class="group-hover:-translate-y-1 transition-transform duration-300"></lucide-icon>
+        <span class="text-sm">back to top</span>
+      </button>
+    </div>
+
+    <!-- Linha Gradiente -->
+    <div class="h-px bg-gradient-to-r from-transparent via-[var(--acento-brilhante)]/30 to-transparent mb-8"></div>
+
+    <!-- Copyright -->
+    <div class="text-center">
+      <p class="text-xs text-[var(--texto-secundario)]/70">
+        © {{ currentYear }} <span class="text-[var(--branco-puro)]">Henrique Vensighem Ferreri</span>
+      </p>
+    </div>
+
+  </div>
+</footer>

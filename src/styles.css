@@ -1,3 +1,46 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "tailwindcss";
+
+/* Scroll suave ao clicar nos links do menu */
+html,
+body {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Paleta de cores — Roxo Puro Ultra Brilhante */
+:root {
+  --cor-fundo: #000000;          /* ✅ Fundo PRETO */
+  --roxo-profundo: #1a0033;      /* Roxo muito escuro intenso (navbar) */
+  --roxo-vibrante: #7c3aed;      /* Roxo PURO vibrante (hover) */
+  --roxo-medio: #8b5cf6;         /* Roxo médio brilhante (botões) */
+  --roxo-claro: #a78bfa;         /* Roxo claro */
+  --acento-brilhante: #c4b5fd;   /* Roxo lavanda brilhante (highlights) */
+  --acento-destaque: #9333ea;    /* Roxo saturado (destaque) */
+  --branco-puro: #ffffff;
+  --texto-secundario: #cbd5e1;
+  --borda-sutil: #6d28d9;
+}
+
+/* Reset global + aplicação das cores base */
+* {
+
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--branco-puro);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* System font stack (like flo-bit.dev) - native, fast, accessible */
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  font-weight: 400;
+}
+
+/* Efeito de fundo animado (estrelas/galáxia) - Implementado nos componentes */

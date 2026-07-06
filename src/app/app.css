@@ -1,0 +1,187 @@
+/* Glassmorphism para header mobile (ocupa largura toda) */
+.mobile-header-glass {
+  background: rgba(30, 10, 60, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  -webkit-mask-image: radial-gradient(white, white);
+  mask-image: radial-gradient(white, white);
+  overflow: hidden;
+}
+
+.pill-glass {
+  -webkit-mask-image: radial-gradient(white, white);
+  mask-image: radial-gradient(white, white);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.logo-planet {
+  filter: drop-shadow(0 0 4px rgba(167, 139, 250, 0.18));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.95;
+}
+
+.logo-planet:hover {
+  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.28));
+  opacity: 1;
+}
+
+.logo-planet:active {
+  opacity: 0.8;
+}
+
+.link-hover-line {
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(167, 139, 250, 0.7) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--acento-brilhante) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link.active {
+  color: var(--acento-brilhante);
+  font-weight: 500;
+}
+
+.nav-link.active::after {
+  opacity: 1;
+}
+
+/* Aparece quando o link está ATIVO (página atual) */
+nav a.ativo .link-hover-line {
+  opacity: 1;
+}
+
+/* Estilo do link ativo - apenas cor roxa (sem pill) */
+nav a.ativo {
+  color: var(--acento-brilhante);
+}
+
+/* Animações do drawer mobile - SUPER SMOOTH com cubic-bezier */
+
+/* Slide-in: drawer desliza da esquerda (abrindo) */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Slide-out: drawer desliza para esquerda (fechando) */
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Fade-out: overlay escurece ao fechar */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-out {
+  animation: slideOut 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.3s ease-out;
+}
+
+/* Design único e autoral do menu drawer mobile */
+.menu-drawer-custom {
+  /* Mesmo fundo do modal de projetos */
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow:
+    0 0 80px rgba(167, 139, 250, 0.1),
+    inset -1px 0 40px rgba(167, 139, 250, 0.05);
+
+  /* Esconde scrollbar mas mantém funcionalidade */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Esconde scrollbar no Webkit (Chrome, Safari) */
+.menu-drawer-custom::-webkit-scrollbar {
+  display: none;
+}
+
+/* Estilo do link ativo no menu mobile - texto roxo com luz suave emanando */
+.link-ativo-mobile {
+  color: var(--acento-brilhante);
+  position: relative;
+}
+
+/* Efeito de luz emanando da esquerda (sem barra vertical forte) */
+.link-ativo-mobile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(167, 139, 250, 0.15) 0%,
+    rgba(167, 139, 250, 0.08) 30%,
+    rgba(167, 139, 250, 0.03) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Garante que o texto fique acima da luz */
+.link-ativo-mobile span {
+  position: relative;
+  z-index: 10;
+}

@@ -1,0 +1,821 @@
+<!-- Container de estrelas com parallax scroll -->
+<div id="star-container">
+  <!-- Renderiza cada estrela como um DIV -->
+  <div class="star"
+       *ngFor="let star of stars()"
+       [style.left.%]="star.x"
+       [style.top.%]="star.currentY"
+       [style.width.px]="star.size"
+       [style.height.px]="star.size"
+       [style.--duration.s]="star.twinkleDuration"
+       [style.animation-delay.s]="star.twinkleDelay">
+  </div>
+</div>
+
+<section id="hero" class="min-h-screen flex items-center justify-center relative">
+  <div class="text-center">
+   <p class="text-lg text-[var(--texto-secundario)] mb-2">hello world, i am</p>
+  <h1 class="text-6xl font-bold mb-4 text-[var(--texto-principal)] min-h-[144px] flex items-center justify-center letter-reveal">
+    <span class="letter"
+          *ngFor="let letra of letrasAnimadas(); let i = index"
+          [class.exiting]="isExiting()"
+          [style.animation-delay.s]="i * 0.08">
+      {{ letra }}
+    </span>
+  </h1>
+    <p class="text-2xl text-[var(--texto-secundario)] mb-8 font-light">fullstack developer</p>
+
+    <div class="flex gap-4 justify-center">
+    <a href="#projetos"
+       (click)="scrollToSection($event, 'projetos')"
+       class="px-8 py-3 bg-[var(--roxo-medio)] text-white font-semibold rounded-full hover:bg-[var(--roxo-vibrante)] hover:scale-105 transition-all duration-300 shadow-lg shadow-[var(--roxo-medio)]/30">my projects</a>
+
+    <a href="#contact"
+       (click)="scrollToSection($event, 'contact')"
+       class="px-8 py-3 border-2 border-[var(--roxo-medio)] text-[var(--roxo-medio)] font-semibold rounded-full hover:bg-[var(--roxo-medio)] hover:text-white transition-all duration-300 cursor-pointer"
+    >contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- Seção About -->
+<section id="about" class="min-h-screen flex items-center justify-center px-4 py-16">
+  <div class="about-container-full">
+    <div class="glass-card">
+      <div class="grid grid-cols-1 gap-y-12 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-12">
+
+        <!-- Título e conteúdo (ordem 1: primeiro no mobile E no desktop) -->
+        <div class="order-1 lg:row-span-2 lg:pr-8">
+
+          <!-- Foto circular pequena - só mobile -->
+          <div class="flex items-center gap-4 mb-6 lg:hidden">
+            <img src="/foto henrique.jpeg"
+                 alt="Henrique Vensighem Ferreri"
+                 class="w-16 h-16 rounded-full object-cover ring-2 ring-[var(--acento-brilhante)]/30 shadow-lg">
+            <div class="h-12 w-px bg-gradient-to-b from-[var(--acento-brilhante)]/50 to-transparent"></div>
+          </div>
+
+          <h1 class="about-title">
+            i'm <span class="highlight-hevens">He</span>nrique <span class="lg:whitespace-nowrap"><span class="highlight-hevens">Vens</span>ighem <span style="text-transform: none;">F</span>erreri</span>,<br>
+            {{ age() }} years old. i live in são paulo, where i design and build things for the web.
+          </h1>
+
+          <!-- Linha decorativa -->
+          <div class="divider"></div>
+
+          <p class="about-text">
+            my journey began at etec studying <span class="highlight-keyword">graphic design</span>. i fell in love with crafting beautiful interfaces, but there was a problem — my designs looked stunning, yet they didn't actually <em>work</em>. that frustration led me to discover my true calling: bringing <span class="highlight-keyword">designs to life with code</span>.
+          </p>
+
+          <p class="about-text">
+            in 2023, i started teaching myself <span class="highlight-keyword">programming</span>. what began as curiosity quickly became a passion as i dove deep into <span class="highlight-keyword">web development</span>. after graduating high school in 2024, i enrolled at fiap to study systems analysis and development, where i'm constantly expanding my knowledge in modern web technologies, databases, and software architecture.
+          </p>
+
+          <p class="about-text">
+            today, i thrive at the intersection of <span class="highlight-keyword">design and development</span> — building experiences that are not only functional and performant, but also visually compelling and intuitive. when i'm not coding, you'll find me experimenting with new animations, studying design systems, or building side projects that push my skills further.
+          </p>
+        </div>
+
+        <!-- Foto (ordem 2: escondida no mobile, direita superior no desktop) -->
+        <div class="order-2 hidden lg:flex lg:pl-20 w-full justify-center">
+          <div class="max-w-sm lg:max-w-none">
+            <img src="/foto henrique.jpeg"
+                 alt="Henrique Vensighem Ferreri"
+                 class="w-96 h-96 rounded-2xl object-cover">
+          </div>
+        </div>
+
+        <!-- Educação (ordem 3: terceiro no mobile, direita inferior no desktop) -->
+        <div class="order-3 lg:pl-20 education-card-wrapper">
+          <div class="rounded-3xl border border-white/10 p-6 education-card">
+            <h2 class="flex text-sm font-semibold text-[var(--branco-puro)] items-center mb-8">
+              <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6 flex-none" aria-hidden="true">
+                <path d="M2.75 9.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z"
+                      class="fill-[var(--acento-brilhante)]/10 stroke-[var(--acento-brilhante)]/50"></path>
+                <path d="M3 14.25h6.249c.484 0 .952-.002 1.316.319l.777.682a.996.996 0 0 0 1.316 0l.777-.682c.364-.32.832-.319 1.316-.319H21M8.75 6.5V4.75a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2V6.5"
+                      class="stroke-[var(--acento-brilhante)]/50"></path>
+              </svg>
+              <span class="ml-3">education</span>
+            </h2>
+
+            <ol class="space-y-5 education-timeline">
+
+              <!-- FIAP -->
+              <li class="flex gap-4">
+                <div class="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 ring-white/10 bg-white p-0">
+                  <img src="/fiap.png"
+                       alt="FIAP logo"
+                       loading="lazy"
+                       class="h-full w-full rounded-full object-cover">
+                </div>
+                <div class="flex flex-col w-full">
+                  <div class="flex justify-between w-full">
+                    <div class="text-sm font-medium text-[var(--branco-puro)]">
+                      fiap
+                    </div>
+                    <div class="text-xs text-[var(--texto-secundario)]">
+                      <time datetime="2025">2025</time> — <time datetime="2026">present</time>
+                    </div>
+                  </div>
+                  <div class="text-xs text-[var(--texto-secundario)]">
+                    systems analysis and development
+                  </div>
+                </div>
+              </li>
+
+              <li class="flex gap-4">
+                <div class="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 ring-white/10 bg-white p-0">
+                  <img src="/etec.png"
+                       alt="ETEC logo"
+                       loading="lazy"
+                       class="h-full w-full rounded-full object-cover">
+                </div>
+                <div class="flex flex-col w-full">
+                  <div class="flex justify-between w-full">
+                    <div class="text-sm font-medium text-[var(--branco-puro)]">
+                      etec carlos de campos
+                    </div>
+                    <div class="text-xs text-[var(--texto-secundario)]">
+                      <time datetime="2022">2022</time> — <time datetime="2024">2024</time>
+                    </div>
+                  </div>
+                  <div class="text-xs text-[var(--texto-secundario)]">
+                    graphic design
+                  </div>
+                </div>
+              </li>
+
+              <li class="flex gap-4">
+                <div class="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 ring-white/10 bg-white p-0">
+                  <img src="/CNA.png"
+                       alt="CNA logo"
+                       loading="lazy"
+                       class="h-full w-full rounded-full object-cover">
+                </div>
+                <div class="flex flex-col w-full">
+                  <div class="flex justify-between w-full">
+                    <div class="text-sm font-medium text-[var(--branco-puro)]">
+                      cna
+                    </div>
+                    <div class="text-xs text-[var(--texto-secundario)]">
+                      <time datetime="2014">2014</time> — <time datetime="2023">2023</time>
+                    </div>
+                  </div>
+                  <div class="text-xs text-[var(--texto-secundario)]">
+                    english • cambridge certified
+                  </div>
+                </div>
+              </li>
+
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="min-h-screen flex items-center justify-center px-4 py-16">
+  <div class="max-w-6xl mx-auto w-full">
+
+    <!-- Título com hierarquia visual forte -->
+    <div class="mb-20">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="h-1 w-12 bg-gradient-to-r from-[var(--acento-brilhante)] to-transparent rounded-full"></div>
+        <p class="text-sm text-[var(--acento-brilhante)] uppercase tracking-[0.3em] font-semibold">what i do</p>
+      </div>
+      <h2 class="text-6xl md:text-7xl font-bold text-[var(--branco-puro)] lowercase tracking-tight">
+        <span class="capitalize">M</span>y <span class="text-[var(--acento-brilhante)]">skills</span>
+      </h2>
+    </div>
+
+    <!-- Technical Skills - Full Width -->
+    <div class="glass-card mb-12">
+
+      <div class="space-y-10">
+
+        <!-- Frontend -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="h-px flex-1 bg-gradient-to-r from-[var(--acento-brilhante)]/20 to-transparent"></div>
+            <p class="text-sm text-[var(--acento-brilhante)] uppercase tracking-wider font-semibold">Frontend</p>
+            <div class="h-px flex-1 bg-gradient-to-l from-[var(--acento-brilhante)]/20 to-transparent"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-6">
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular" class="skill-icon">
+              </div>
+              <span class="skill-label">Angular</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original-wordmark.svg" alt="React" class="skill-icon">
+              </div>
+              <span class="skill-label">React</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-plain.svg" alt="TypeScript" class="skill-icon">
+              </div>
+              <span class="skill-label">TypeScript</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg" alt="JavaScript" class="skill-icon">
+              </div>
+              <span class="skill-label">JavaScript</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg" alt="HTML" class="skill-icon">
+              </div>
+              <span class="skill-label">HTML</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg" alt="CSS" class="skill-icon">
+              </div>
+              <span class="skill-label">CSS</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind" class="skill-icon">
+              </div>
+              <span class="skill-label">Tailwind</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="h-px flex-1 bg-gradient-to-r from-[var(--roxo-claro)]/20 to-transparent"></div>
+            <p class="text-sm text-[var(--roxo-claro)] uppercase tracking-wider font-semibold">Backend</p>
+            <div class="h-px flex-1 bg-gradient-to-l from-[var(--roxo-claro)]/20 to-transparent"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-6">
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg" alt="Node.js" class="skill-icon">
+              </div>
+              <span class="skill-label">Node.js</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="h-px flex-1 bg-gradient-to-r from-[var(--acento-brilhante)]/20 to-transparent"></div>
+            <p class="text-sm text-[var(--acento-brilhante)] uppercase tracking-wider font-semibold">Database</p>
+            <div class="h-px flex-1 bg-gradient-to-l from-[var(--acento-brilhante)]/20 to-transparent"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-6">
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server" class="skill-icon">
+              </div>
+              <span class="skill-label">SQL Server</span>
+            </div>
+
+            <div class="skill-badge">
+              <div class="skill-icon-wrapper">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-plain.svg" alt="MongoDB" class="skill-icon">
+              </div>
+              <span class="skill-label">MongoDB</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Seções escondidas: Design & Tools + Learning -->
+        @if (showAllSkills()) {
+        <div @slideAnimation>
+          <!-- Design & Tools -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="h-px flex-1 bg-gradient-to-r from-[var(--roxo-claro)]/20 to-transparent"></div>
+              <p class="text-sm text-[var(--roxo-claro)] uppercase tracking-wider font-semibold">Design & Tools</p>
+              <div class="h-px flex-1 bg-gradient-to-l from-[var(--roxo-claro)]/20 to-transparent"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6">
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" class="skill-icon">
+                </div>
+                <span class="skill-label">Figma</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-original.svg" alt="Photoshop" class="skill-icon">
+                </div>
+                <span class="skill-label">Photoshop</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" alt="Illustrator" class="skill-icon">
+                </div>
+                <span class="skill-label">Illustrator</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg" alt="Git" class="skill-icon">
+                </div>
+                <span class="skill-label">Git</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="skill-icon skill-icon-white">
+                </div>
+                <span class="skill-label">GitHub</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.simpleicons.org/claude/ffffff" alt="Claude" class="skill-icon">
+                </div>
+                <span class="skill-label">Claude Code</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.simpleicons.org/githubcopilot/ffffff" alt="GitHub Copilot" class="skill-icon">
+                </div>
+                <span class="skill-label">GitHub Copilot</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg" alt="Playwright" class="skill-icon">
+                </div>
+                <span class="skill-label">Playwright</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swagger/swagger-original.svg" alt="Swagger" class="skill-icon">
+                </div>
+                <span class="skill-label">Swagger</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Learning -->
+          <div class="mt-12">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="h-px flex-1 bg-gradient-to-r from-[var(--acento-brilhante)]/20 to-transparent"></div>
+              <p class="text-sm text-[var(--acento-brilhante)] uppercase tracking-wider font-semibold">Learning</p>
+              <div class="h-px flex-1 bg-gradient-to-l from-[var(--acento-brilhante)]/20 to-transparent"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6">
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain.svg" alt="Docker" class="skill-icon">
+                </div>
+                <span class="skill-label">Docker</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS" class="skill-icon">
+                </div>
+                <span class="skill-label">AWS</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="skill-icon">
+                </div>
+                <span class="skill-label">Java</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" class="skill-icon">
+                </div>
+                <span class="skill-label">C#</span>
+              </div>
+
+              <div class="skill-badge">
+                <div class="skill-icon-wrapper">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt=".NET" class="skill-icon">
+                </div>
+                <span class="skill-label">.NET</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        }
+
+        <!-- Botão Show More / Show Less -->
+        <div class="flex justify-center mt-10">
+          <button
+            (click)="toggleShowAllSkills()"
+            class="group relative px-8 py-3 bg-transparent border border-[var(--acento-brilhante)] text-[var(--acento-brilhante)] rounded-full hover:bg-[var(--acento-brilhante)] hover:text-[var(--roxo-profundo)] transition-all duration-[250ms] ease-out font-medium text-sm uppercase tracking-wider flex items-center gap-2 hover:scale-[1.02] hover:shadow-lg hover:shadow-[var(--acento-brilhante)]/20 active:scale-[0.98]">
+            <span class="transition-all duration-200">{{ showAllSkills() ? 'show less' : 'show more' }}</span>
+            <svg
+              class="w-4 h-4 transition-transform duration-[250ms] ease-out"
+              [class.rotate-180]="showAllSkills()"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Soft Skills Section -->
+        <div class="mt-20">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--branco-puro)]/20"></div>
+            <p class="text-sm text-[var(--branco-puro)]/60 uppercase tracking-[0.3em] font-semibold">soft skills</p>
+            <div class="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--branco-puro)]/20"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4">
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Zap" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">proactive</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Search" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">curious</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Lightbulb" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">creative</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="MessageCircle" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">communicative</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Users" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">team player</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Target" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">problem solver</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Layers" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">adaptable</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="Eye" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">detail-oriented</span>
+            </div>
+
+            <div class="soft-skill-badge">
+              <i-lucide [img]="BookOpen" class="soft-skill-icon" [size]="18"></i-lucide>
+              <span class="soft-skill-label">fast learner</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Experiences Section -->
+<section id="experiencias" class="min-h-screen flex items-center justify-center px-4 py-20">
+  <div class="max-w-5xl mx-auto w-full">
+
+    <!-- Título hierárquico -->
+    <div class="mb-20">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="h-1 w-12 bg-gradient-to-r from-[var(--acento-brilhante)] to-transparent rounded-full"></div>
+        <p class="text-sm text-[var(--acento-brilhante)] uppercase tracking-[0.3em] font-semibold">my journey</p>
+      </div>
+      <h2 class="text-6xl md:text-7xl font-bold text-[var(--branco-puro)] lowercase tracking-tight">
+        <span class="capitalize">W</span>here <span class="capitalize">I</span>'ve <span class="capitalize">B</span>een
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <!-- Linha vertical da timeline -->
+      <div class="absolute left-0 top-0 bottom-0 w-px bg-white/10 hidden md:block"></div>
+
+      <div class="space-y-12">
+
+        <!-- Stonex (atual) -->
+        <div class="relative pl-0 md:pl-12 group">
+          <!-- Indicador da timeline (desktop) - DESTAQUE MAIOR -->
+          <div class="absolute left-0 top-6 hidden md:block -translate-x-[6px]">
+            <div class="w-3.5 h-3.5 bg-[var(--acento-brilhante)] rounded-full ring-4 ring-[var(--acento-brilhante)]/20 shadow-lg shadow-[var(--acento-brilhante)]/50">
+              <div class="absolute inset-0 rounded-full bg-[var(--acento-brilhante)] animate-ping opacity-40"></div>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="rounded-xl border border-white/5 p-6 md:p-8 hover:border-white/10 transition-all duration-300">
+
+            <!-- Header com data -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+              <span class="text-xs text-[var(--acento-brilhante)] font-semibold uppercase tracking-widest">current</span>
+              <span class="text-sm text-[var(--texto-secundario)]">jan 2026 - present</span>
+            </div>
+
+            <!-- Título + Empresa -->
+            <div class="mb-5">
+              <h3 class="text-2xl md:text-3xl font-bold text-[var(--branco-puro)] mb-1.5">
+                Intern Developer
+              </h3>
+              <p class="text-lg text-[var(--acento-brilhante)] font-medium">Stonex</p>
+            </div>
+
+            <!-- Descrição -->
+            <div class="space-y-3 mb-6 text-[var(--texto-secundario)] leading-relaxed">
+              <p>
+                Developing internal tools and dashboards for financial operations. Contributing to production systems used daily by the operational team.
+              </p>
+              <p>
+                Working with Angular, TypeScript, C#, .NET, SQL Server, and MongoDB. Learning Docker containerization and utilizing GitHub Copilot to improve development efficiency and code quality.
+              </p>
+              <p>
+                Gaining practical experience in enterprise application development while supporting end-users' daily workflows.
+              </p>
+            </div>
+
+            <!-- Tags de tecnologias -->
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+              <span class="experience-tag">Angular</span>
+              <span class="experience-tag">TypeScript</span>
+              <span class="experience-tag">C#</span>
+              <span class="experience-tag">.NET</span>
+              <span class="experience-tag">SQL Server</span>
+              <span class="experience-tag">MongoDB</span>
+              <span class="experience-tag">GitHub Copilot</span>
+              <span class="experience-tag">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Freelancer Design Gráfico -->
+        <div class="relative pl-0 md:pl-12 group">
+          <!-- Indicador da timeline (desktop) -->
+          <div class="absolute left-0 top-6 w-2.5 h-2.5 bg-[var(--roxo-claro)] rounded-full hidden md:block -translate-x-[4.5px] ring-4 ring-[var(--roxo-claro)]/10"></div>
+
+          <!-- Card -->
+          <div class="rounded-xl border border-white/5 p-6 md:p-8 hover:border-white/10 transition-all duration-300">
+
+            <!-- Data -->
+            <div class="mb-6">
+              <span class="text-sm text-[var(--texto-secundario)]">2023 - 2025</span>
+            </div>
+
+            <!-- Título + Empresa -->
+            <div class="mb-5">
+              <h3 class="text-2xl md:text-3xl font-bold text-[var(--branco-puro)] mb-1.5">
+                Freelance Designer
+              </h3>
+              <p class="text-lg text-[var(--roxo-claro)] font-medium">Self-employed</p>
+            </div>
+
+            <!-- Descrição -->
+            <div class="space-y-3 mb-6 text-[var(--texto-secundario)] leading-relaxed">
+              <p>
+                Developed product packaging mockups for pharmaceutical items including medicine containers, creams, and related products. Designed screens for the pharmacy's official website.
+              </p>
+              <p>
+                Created visual content for birthday parties and other social events. Managed social media posts across platforms, developing visually appealing content that engaged audiences.
+              </p>
+              <p>
+                <strong class="text-[var(--branco-puro)]">This hands-on experience with visual design revealed the disconnect between creating appealing interfaces and understanding their technical implementation</strong>, leading to the transition into software development.
+              </p>
+            </div>
+
+            <!-- Tags de ferramentas -->
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+              <span class="experience-tag-secondary">Photoshop</span>
+              <span class="experience-tag-secondary">Illustrator</span>
+              <span class="experience-tag-secondary">Figma</span>
+              <span class="experience-tag-secondary">UI/UX</span>
+              <span class="experience-tag-secondary">Branding</span>
+              <span class="experience-tag-secondary">Typography</span>
+              <span class="experience-tag-secondary">Color Theory</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projetos" class="min-h-screen flex items-center justify-center px-4 py-20">
+  <div class="max-w-6xl mx-auto w-full">
+
+    <!-- Título -->
+    <div class="mb-20">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="h-1 w-12 bg-gradient-to-r from-[var(--acento-brilhante)] to-transparent rounded-full"></div>
+        <p class="text-sm text-[var(--acento-brilhante)] uppercase tracking-[0.3em] font-semibold">
+          my work
+        </p>
+      </div>
+      <h2 class="text-6xl md:text-7xl font-bold text-[var(--branco-puro)] lowercase tracking-tight">
+        <span class="capitalize">T</span>hings <span class="capitalize">I</span>&nbsp;<span class="capitalize">M</span>ade
+      </h2>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (project of projects(); track project.id) {
+        <div class="group cursor-pointer" (click)="openProjectModal(project)">
+          <!-- Card -->
+          <div class="rounded-xl border border-white/10 bg-black/40 overflow-hidden hover:border-[var(--acento-brilhante)]/40 hover:shadow-lg hover:shadow-[var(--acento-brilhante)]/10 transition-all duration-300 hover:-translate-y-2 hover:bg-black/60">
+
+            <!-- Project Image -->
+            <div class="relative aspect-video bg-[var(--roxo-profundo)]/20 overflow-hidden">
+              <img
+                [src]="project.thumbnail"
+                [alt]="project.title"
+                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-bold text-[var(--branco-puro)] mb-3 h-16 line-clamp-2">
+                {{ project.title }}
+              </h3>
+
+              <!-- Technologies -->
+              <p class="text-sm text-[var(--texto-secundario)] mb-4 line-clamp-2 h-10">
+                @for (tech of project.technologies; track tech; let isLast = $last) {
+                  <span>{{ tech }}</span>@if (!isLast) {<span class="text-[var(--acento-brilhante)]/40 mx-1.5">·</span>}
+                }
+              </p>
+
+              <!-- View More Button -->
+              <button class="group/btn flex items-center gap-2 text-[var(--acento-brilhante)] hover:text-white transition-all duration-200 text-sm font-medium hover:gap-3">
+                <span>View More</span>
+                <lucide-icon [img]="ExternalLink" [size]="16" class="group-hover/btn:rotate-12 transition-transform duration-200"></lucide-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal de Projeto -->
+@if (selectedProject(); as project) {
+  <!-- Overlay -->
+  <div
+    class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-2 md:p-4"
+    (click)="closeProjectModal()"
+  >
+    <!-- Modal Content (70% da tela) -->
+    <div
+      class="relative w-full max-w-[95vw] md:max-w-5xl max-h-[90vh] md:max-h-[85vh] bg-black/95 rounded-2xl border-2 border-white/20 overflow-hidden shadow-2xl flex flex-col"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- Close Button -->
+      <button
+        (click)="closeProjectModal()"
+        class="absolute top-2 right-2 md:top-4 md:right-4 z-10 p-2 bg-black/50 hover:bg-red-500/80 rounded-full transition-all duration-200 hover:scale-110"
+      >
+        <lucide-icon [img]="X" [size]="20" class="text-white"></lucide-icon>
+      </button>
+
+      <!-- Modal Body (com scroll) -->
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 md:p-8 project-modal-scroll">
+        <!-- Image Gallery -->
+        <div class="relative aspect-video bg-black/20 rounded-xl overflow-hidden mb-6">
+
+          <!-- Current Image -->
+          <img
+            [src]="project.images[currentImageIndex()]"
+            [alt]="project.title + ' - Image ' + (currentImageIndex() + 1)"
+            class="w-full h-full object-contain"
+          />
+
+          <!-- Navigation Buttons -->
+          @if (project.images.length > 1) {
+            <button
+              (click)="previousImage()"
+              class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-white/20 rounded-full transition-all duration-200 hover:scale-110"
+            >
+              <lucide-icon [img]="ChevronLeft" [size]="24" class="text-white"></lucide-icon>
+            </button>
+
+            <button
+              (click)="nextImage()"
+              class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 hover:bg-white/20 rounded-full transition-all duration-200 hover:scale-110"
+            >
+              <lucide-icon [img]="ChevronRight" [size]="24" class="text-white"></lucide-icon>
+            </button>
+          }
+
+          <!-- Image Indicators -->
+          @if (project.images.length > 1) {
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+              @for (img of project.images; track $index) {
+                <button
+                  (click)="currentImageIndex.set($index)"
+                  [class.bg-white]="currentImageIndex() === $index"
+                  [class.bg-white/30]="currentImageIndex() !== $index"
+                  class="w-2 h-2 rounded-full transition-all duration-200 hover:scale-150 hover:bg-white"
+                ></button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Project Info -->
+        <div class="space-y-6">
+
+          <!-- Title + GitHub Link -->
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <h2 class="text-2xl md:text-4xl font-bold text-[var(--branco-puro)]">
+              {{ project.title }}
+            </h2>
+            <a
+              [href]="project.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group/github flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-all duration-200 text-[var(--branco-puro)] text-sm font-medium hover:border-white/20 hover:scale-105 w-fit"
+            >
+              <lucide-icon [img]="Github" [size]="18" class="group-hover/github:rotate-12 transition-transform duration-200"></lucide-icon>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+
+          <!-- Description -->
+          <p class="text-[var(--texto-secundario)] text-lg leading-relaxed">
+            {{ project.description }}
+          </p>
+
+          <!-- Technologies (inline subtitle) -->
+          <div class="pt-2">
+            <p class="text-sm text-[var(--branco-puro)]/60 mb-1.5">Built with</p>
+            <p class="text-[var(--branco-puro)]">
+              @for (tech of project.technologies; track tech; let isLast = $last) {
+                <span>{{ tech }}</span>@if (!isLast) {<span class="text-white/30 mx-2">·</span>}
+              }
+            </p>
+          </div>
+
+          <!-- Learnings (simple paragraph) -->
+          <div class="pt-2">
+            <p class="text-sm text-[var(--branco-puro)]/60 mb-1.5">What I learned</p>
+            <p class="text-[var(--texto-secundario)]">
+              @for (learning of project.learnings; track learning; let isLast = $last) {
+                <span>{{ learning }}</span>@if (!isLast) {<span class="mx-1.5">·</span>}
+              }
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+}
