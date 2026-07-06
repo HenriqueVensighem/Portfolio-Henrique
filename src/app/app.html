@@ -1,0 +1,195 @@
+<header class="fixed top-4 left-0 right-0 z-50 flex justify-center items-center">
+
+  <!-- Header Mobile (só no mobile) -->
+  <div class="lg:hidden absolute left-0 top-0 px-6 py-4">
+    <!-- Botão Hamburguer -->
+    <button
+      (click)="toggleMenu()"
+      class="p-2 text-[var(--branco-puro)] hover:text-[var(--acento-brilhante)] transition-colors duration-200"
+      aria-label="Abrir menu"
+    >
+      <lucide-icon [img]="Menu" [size]="24"></lucide-icon>
+    </button>
+  </div>
+
+  <!-- Navbar Desktop (escondido no mobile) - Centralizada -->
+  <div class="hidden lg:flex">
+    <div
+      class="pill-glass"
+      [class]="isScrolled()
+        ? 'py-1.5 px-4 xl:py-2 xl:px-6 bg-[var(--roxo-profundo)]/35 backdrop-blur-md border border-white/20 transition-all duration-300 rounded-full max-w-fit overflow-hidden'
+        : 'py-2 px-5 xl:py-3 xl:px-7 bg-[var(--roxo-profundo)]/25 backdrop-blur-md border border-white/15 transition-all duration-300 rounded-full max-w-fit overflow-hidden'"
+    >
+      <nav>
+        <ul class="flex gap-6 xl:gap-8 2xl:gap-10 list-none text-sm xl:text-base 2xl:text-lg">
+          <li>
+            <a href="#hero"
+               (click)="scrollToSection($event, 'hero')"
+               [class.active]="activeSection() === 'hero'"
+               class="nav-link relative text-[var(--texto-secundario)] hover:text-[var(--acento-brilhante)] transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]">
+              home
+            </a>
+          </li>
+          <li>
+            <a href="#about"
+               (click)="scrollToSection($event, 'about')"
+               [class.active]="activeSection() === 'about'"
+               class="nav-link relative text-[var(--texto-secundario)] hover:text-[var(--acento-brilhante)] transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]">
+              about
+            </a>
+          </li>
+          <li>
+            <a href="#skills"
+               (click)="scrollToSection($event, 'skills')"
+               [class.active]="activeSection() === 'skills'"
+               class="nav-link relative text-[var(--texto-secundario)] hover:text-[var(--acento-brilhante)] transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]">
+              skills
+            </a>
+          </li>
+          <li>
+            <a href="#experiencias"
+               (click)="scrollToSection($event, 'experiencias')"
+               [class.active]="activeSection() === 'experiencias'"
+               class="nav-link relative text-[var(--texto-secundario)] hover:text-[var(--acento-brilhante)] transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]">
+              experience
+            </a>
+          </li>
+          <li>
+            <a href="#projetos"
+               (click)="scrollToSection($event, 'projetos')"
+               [class.active]="activeSection() === 'projetos'"
+               class="nav-link relative text-[var(--texto-secundario)] hover:text-[var(--acento-brilhante)] transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]">
+              projects
+            </a>
+          </li>
+          <li>
+            <a href="#contact"
+               (click)="scrollToSection($event, 'contact')"
+               [class.active]="activeSection() === 'contact'"
+               class="nav-link relative text-[var(--texto-secundario)] hover:text-[var(--acento-brilhante)] transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.4,0,0.2,1)]">
+              contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Logo Planeta (extrema direita, posição absoluta) -->
+  <a href="#hero"
+     (click)="scrollToSection($event, 'hero')"
+     class="hidden lg:flex absolute right-8 xl:right-12 items-center justify-center"
+     aria-label="Voltar ao início">
+    <img src="/hevens-icon.svg"
+         alt="Henrique's Logo"
+         class="w-10 h-10 xl:w-11 xl:h-11 logo-planet cursor-pointer"
+         aria-hidden="true">
+  </a>
+</header>
+
+<!-- Menu Mobile Drawer (aparece SÓ quando menuAberto === true) -->
+@if (menuAberto()) {
+  <!-- Overlay escuro (clique para fechar) -->
+  <div
+    (click)="toggleMenu()"
+    [class]="menuFechando()
+      ? 'fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm lg:hidden animate-fade-out'
+      : 'fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm lg:hidden'"
+  ></div>
+
+  <!-- Drawer lateral com design único -->
+  <div
+    [class]="menuFechando()
+      ? 'fixed top-0 left-0 bottom-0 z-[70] w-[80%] max-w-[320px] lg:hidden overflow-y-auto animate-slide-out menu-drawer-custom'
+      : 'fixed top-0 left-0 bottom-0 z-[70] w-[80%] max-w-[320px] lg:hidden overflow-y-auto animate-slide-in menu-drawer-custom'"
+  >
+
+    <!-- Header do drawer com logo -->
+    <div class="relative px-6 py-10 border-b border-[var(--acento-brilhante)]/20">
+
+      <!-- Logo Planeta + Texto -->
+      <div class="flex flex-col items-center gap-4">
+        <img src="/hevens-icon.svg"
+             alt="Henrique's Logo"
+             class="w-20 h-20 floating-planet"
+             aria-hidden="true">
+
+        <div class="text-center">
+          <p class="text-xs text-[var(--texto-secundario)] uppercase tracking-[0.2em] mb-2 font-light">Hello, i am</p>
+          <h2 class="text-3xl font-bold tracking-tight">
+            <span class="text-[var(--branco-puro)]">
+              Henrique
+            </span>
+          </h2>
+          <div class="mt-1 h-px w-16 mx-auto bg-gradient-to-r from-transparent via-[var(--acento-brilhante)]/60 to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- Botão X -->
+      <button
+        (click)="toggleMenu()"
+        class="absolute top-6 right-6 p-2 text-[var(--texto-secundario)] hover:text-white hover:bg-white/5 rounded-full transition-all duration-300"
+        aria-label="Fechar menu"
+      >
+        <lucide-icon [img]="X" [size]="18"></lucide-icon>
+      </button>
+    </div>
+
+    <!-- Links do menu mobile com design único -->
+    <nav class="flex flex-col px-6 py-8 gap-2">
+      <a
+        href="#hero"
+        (click)="scrollToSection($event, 'hero')"
+        class="relative py-4 px-4 text-base lowercase tracking-wide text-[var(--texto-secundario)] hover:text-[var(--branco-puro)] transition-all duration-300 rounded-lg hover:bg-white/5"
+      >
+        <span class="relative z-10">home</span>
+      </a>
+
+      <a
+        href="#about"
+        (click)="scrollToSection($event, 'about')"
+        class="relative py-4 px-4 text-base lowercase tracking-wide text-[var(--texto-secundario)] hover:text-[var(--branco-puro)] transition-all duration-300 rounded-lg hover:bg-white/5"
+      >
+        <span class="relative z-10">about</span>
+      </a>
+
+      <a
+        href="#skills"
+        (click)="scrollToSection($event, 'skills')"
+        class="relative py-4 px-4 text-base lowercase tracking-wide text-[var(--texto-secundario)] hover:text-[var(--branco-puro)] transition-all duration-300 rounded-lg hover:bg-white/5"
+      >
+        <span class="relative z-10">skills</span>
+      </a>
+
+      <a
+        href="#experiencias"
+        (click)="scrollToSection($event, 'experiencias')"
+        class="relative py-4 px-4 text-base lowercase tracking-wide text-[var(--texto-secundario)] hover:text-[var(--branco-puro)] transition-all duration-300 rounded-lg hover:bg-white/5"
+      >
+        <span class="relative z-10">experience</span>
+      </a>
+
+      <a
+        href="#projetos"
+        (click)="scrollToSection($event, 'projetos')"
+        class="relative py-4 px-4 text-base lowercase tracking-wide text-[var(--texto-secundario)] hover:text-[var(--branco-puro)] transition-all duration-300 rounded-lg hover:bg-white/5"
+      >
+        <span class="relative z-10">projects</span>
+      </a>
+
+      <a
+        href="#contact"
+        (click)="scrollToSection($event, 'contact')"
+        class="relative py-4 px-4 text-base lowercase tracking-wide text-[var(--texto-secundario)] hover:text-[var(--branco-puro)] transition-all duration-300 rounded-lg hover:bg-white/5"
+      >
+        <span class="relative z-10">contact</span>
+      </a>
+    </nav>
+  </div>
+}
+
+<main class="pt-24 lg:pt-28">
+  <router-outlet></router-outlet>
+</main>
+<app-contato></app-contato>
+<app-footer></app-footer>

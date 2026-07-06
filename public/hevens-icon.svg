@@ -1,0 +1,76 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background cosmic gradient -->
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e0a3c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0015;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Planet gradient (purple gradient) -->
+    <radialGradient id="planet-gradient" cx="40%" cy="40%">
+      <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6b21a8;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- Ring gradient -->
+    <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:0.3" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#a78bfa;stop-opacity:0.3" />
+    </linearGradient>
+    
+    <!-- Glow effect -->
+    <radialGradient id="glow">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="12" fill="url(#bg-gradient)"/>
+  
+  <!-- Stars background -->
+  <circle cx="12" cy="14" r="1" fill="#ffffff" opacity="0.8"/>
+  <circle cx="52" cy="10" r="0.8" fill="#a78bfa" opacity="0.6"/>
+  <circle cx="18" cy="52" r="0.7" fill="#ffffff" opacity="0.7"/>
+  <circle cx="50" cy="48" r="1" fill="#8b5cf6" opacity="0.5"/>
+  <circle cx="8" cy="38" r="0.6" fill="#a78bfa" opacity="0.6"/>
+  
+  <!-- Planet glow (behind planet) -->
+  <circle cx="32" cy="32" r="20" fill="url(#glow)" opacity="0.4"/>
+  
+  <!-- Ring (behind planet) -->
+  <ellipse cx="32" cy="32" rx="24" ry="8" fill="none" 
+           stroke="url(#ring-gradient)" stroke-width="2.5" 
+           opacity="0.6" transform="rotate(-20 32 32)"/>
+  
+  <!-- Planet body -->
+  <circle cx="32" cy="32" r="14" fill="url(#planet-gradient)"/>
+  
+  <!-- Planet details (texture lines) -->
+  <path d="M 22 28 Q 32 26 42 28" stroke="#6b21a8" stroke-width="1.2" opacity="0.4" fill="none"/>
+  <path d="M 24 34 Q 32 36 40 34" stroke="#6b21a8" stroke-width="0.8" opacity="0.3" fill="none"/>
+  
+  <!-- Planet shadow (darker half) -->
+  <path d="M 32 18 A 14 14 0 0 1 32 46" fill="#1e0a3c" opacity="0.3"/>
+  
+  <!-- Planet highlight -->
+  <circle cx="27" cy="27" r="4" fill="#ffffff" opacity="0.25"/>
+  <circle cx="26" cy="26" r="2" fill="#ffffff" opacity="0.4"/>
+  
+  <!-- Ring (front part) -->
+  <path d="M 10 35 Q 32 42 54 35" stroke="url(#ring-gradient)" 
+        stroke-width="2.5" fill="none" opacity="0.8"/>
+  <path d="M 12 37 Q 32 43 52 37" stroke="#a78bfa" 
+        stroke-width="1" fill="none" opacity="0.3"/>
+  
+  <!-- Twinkling star (animated) -->
+  <circle cx="48" cy="20" r="1.2" fill="#ffffff">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Border glow -->
+  <rect width="64" height="64" rx="12" fill="none" 
+        stroke="#8b5cf6" stroke-width="1" opacity="0.3"/>
+</svg>
